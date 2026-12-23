@@ -104,13 +104,13 @@ final class SourcesViewController: UIViewController, SourcesViewProtocol {
             systemName: "chevron.left",
             withConfiguration: UIImage.SymbolConfiguration(pointSize: 15, weight: .semibold)
         )
-        let backButton = UIBarButtonItem(
-            image: backImage,
-            style: .plain,
-            target: self,
-            action: #selector(backTapped)
-        )
+        let backButton = UIButton(type: .system)
+        backButton.setImage(backImage, for: .normal)
+        backButton.tintColor = .label
+        backButton.addTarget(self, action: #selector(backTapped), for: .touchUpInside)
         backButton.accessibilityLabel = "Back to Categories"
+        backButton.widthAnchor.constraint(equalToConstant: 24).isActive = true
+        backButton.heightAnchor.constraint(equalToConstant: 24).isActive = true
 
         let titleLabel = UILabel()
         titleLabel.font = UIFontMetrics(forTextStyle: .headline).scaledFont(
@@ -124,16 +124,18 @@ final class SourcesViewController: UIViewController, SourcesViewProtocol {
         titleLabel.setContentCompressionResistancePriority(.defaultLow, for: .horizontal)
         titleLabel.widthAnchor.constraint(lessThanOrEqualToConstant: 240).isActive = true
 
-        let titleItem = UIBarButtonItem(customView: titleLabel)
+        let stackView = UIStackView(arrangedSubviews: [backButton, titleLabel])
+        stackView.axis = .horizontal
+        stackView.alignment = .center
+        stackView.spacing = 4
 
+        let breadcrumbItem = UIBarButtonItem(customView: stackView)
         if #available(iOS 26.0, *) {
-            backButton.hidesSharedBackground = true
-            backButton.sharesBackground = false
-            titleItem.hidesSharedBackground = true
-            titleItem.sharesBackground = false
+            breadcrumbItem.hidesSharedBackground = true
+            breadcrumbItem.sharesBackground = false
         }
 
-        navigationItem.leftBarButtonItems = [backButton, titleItem]
+        navigationItem.leftBarButtonItems = [breadcrumbItem]
     }
 
     private func setupDataSource() {
