@@ -8,10 +8,15 @@ protocol SourcesRouterProtocol: AnyObject {
 @MainActor
 final class SourcesRouter: SourcesRouterProtocol {
     weak var viewController: UIViewController?
+    private let category: NewsCategory
+
+    init(category: NewsCategory) {
+        self.category = category
+    }
 
     static func createModule(category: NewsCategory) -> UIViewController {
         let interactor = SourcesInteractor()
-        let router = SourcesRouter()
+        let router = SourcesRouter(category: category)
         let presenter = SourcesPresenter(
             category: category,
             interactor: interactor,
@@ -26,11 +31,13 @@ final class SourcesRouter: SourcesRouterProtocol {
     }
 
     func showArticles(for source: NewsSource) {
-        let placeholderViewController = UIViewController()
-        placeholderViewController.title = source.name
-        placeholderViewController.view.backgroundColor = .systemBackground
-        placeholderViewController.navigationItem.largeTitleDisplayMode = .never
-
-        viewController?.navigationController?.pushViewController(placeholderViewController, animated: true)
+        let articlesViewController = ArticlesRouter.createModule(
+            category: category,
+            source: source
+        )
+        viewController?.navigationController?.pushViewController(
+            articlesViewController,
+            animated: true
+        )
     }
 }
