@@ -12,10 +12,8 @@ final class SceneDelegate: UIResponder, UIWindowSceneDelegate {
             return
         }
 
-        let placeholderViewController = UIViewController()
-        placeholderViewController.view.backgroundColor = .systemBackground
-
-        let navigationController = UINavigationController(rootViewController: placeholderViewController)
+        let categoriesViewController = CategoriesRouter.createModule()
+        let navigationController = UINavigationController(rootViewController: categoriesViewController)
         let window = UIWindow(windowScene: windowScene)
         window.rootViewController = navigationController
         window.makeKeyAndVisible()
