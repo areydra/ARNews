@@ -27,13 +27,15 @@ final class ArticlesRouter: ArticlesRouterProtocol {
     }
 
     func showArticleDetail(for article: Article) {
-        let placeholderViewController = UIViewController()
-        placeholderViewController.title = article.title
-        placeholderViewController.view.backgroundColor = .systemBackground
-        placeholderViewController.navigationItem.largeTitleDisplayMode = .never
+        let rawURL = article.url.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard let url = URL(string: rawURL) else {
+            return
+        }
+        let item = ArticleDetailItem(title: article.title, url: url)
+        let articleDetailViewController = ArticleDetailRouter.createModule(item: item)
 
         viewController?.navigationController?.pushViewController(
-            placeholderViewController,
+            articleDetailViewController,
             animated: true
         )
     }
