@@ -1,10 +1,10 @@
 import Foundation
 
-protocol APIClientProtocol {
+protocol APIClientProtocol: Sendable {
     func request<T: Decodable>(_ endpoint: APIEndpoint, as type: T.Type) async throws -> T
 }
 
-final class APIClient: APIClientProtocol {
+final class APIClient: APIClientProtocol, Sendable {
     private let session: URLSession
     private let apiKey: String
     private let decoder: JSONDecoder

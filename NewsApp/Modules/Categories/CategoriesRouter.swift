@@ -22,11 +22,7 @@ final class CategoriesRouter: CategoriesRouterProtocol {
     }
 
     func showSources(for category: NewsCategory) {
-        let placeholderViewController = UIViewController()
-        placeholderViewController.title = category.title
-        placeholderViewController.view.backgroundColor = .systemBackground
-        placeholderViewController.navigationItem.largeTitleDisplayMode = .never
-
-        viewController?.navigationController?.pushViewController(placeholderViewController, animated: true)
+        let sourcesViewController = SourcesRouter.createModule(category: category)
+        viewController?.navigationController?.pushViewController(sourcesViewController, animated: true)
     }
 }
